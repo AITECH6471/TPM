@@ -1,4 +1,4 @@
-﻿import { state, EVAL_KEYS, CACHE_KEYS, STATUS_COLORS, $, num, pick, escapeHtml, getRows, saveCache, loadCache, formatDate, renderPhotoThumb, renderStatusBadge, api, apiFirst, uploadPhoto, showToast, normalizeDriveUrl, driveImgFallback } from './core.js';
+﻿import { state, EVAL_KEYS, CACHE_KEYS, STATUS_COLORS, $, num, pick, escapeHtml, getRows, saveCache, loadCache, formatDate, reportCode, renderPhotoThumb, renderStatusBadge, api, apiFirst, uploadPhoto, showToast, normalizeDriveUrl, driveImgFallback } from './core.js';
 import { openModal, closeModal } from './ui.js';
 import { loadDashboard, calcTotalScore } from './dashboard.js';
 
@@ -149,7 +149,7 @@ export async function openEquipDetail(equipCode) {
     state.equipHistory = history;
     $('modal-equip-history').innerHTML = history.map((row, idx) => `
       <tr style="cursor:pointer" onclick="openHistorySlideOver(${idx})" title="클릭하여 상세/조치 입력">
-        <td>${escapeHtml(pick(row.report_id, '-'))}</td>
+        <td>${escapeHtml(reportCode(row.report_id, row.report_dt))}</td>
         <td>${escapeHtml(pick(row.report_type, '-'))}</td>
         <td>${escapeHtml(pick(row.report_dt, '-'))}</td>
         <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(pick(row.symptom, row.action_detail, row.title))}</td>
@@ -495,7 +495,7 @@ export function openHistorySlideOver(idx) {
     ${photoSection}
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       <tbody>
-        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text3);width:30%">접수 #</td><td style="padding:8px 12px;font-weight:700">${escapeHtml(pick(row.report_id,'-'))}</td><td style="padding:8px 12px;color:var(--text3)">유형</td><td style="padding:8px 12px">${escapeHtml(pick(row.report_type,'-'))}</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text3);width:30%">접수코드</td><td style="padding:8px 12px;font-weight:700">${escapeHtml(reportCode(row.report_id, row.report_dt))}</td><td style="padding:8px 12px;color:var(--text3)">유형</td><td style="padding:8px 12px">${escapeHtml(pick(row.report_type,'-'))}</td></tr>
         <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text3)">접수일시</td><td style="padding:8px 12px">${escapeHtml(pick(row.report_dt,'-'))}</td><td style="padding:8px 12px;color:var(--text3)">상태</td><td style="padding:8px 12px">${renderStatusBadge(pick(row.status,'-'))}</td></tr>
         <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text3)">신고자</td><td style="padding:8px 12px">${escapeHtml(pick(row.reporter,'-'))}</td><td style="padding:8px 12px;color:var(--text3)">처리일시</td><td style="padding:8px 12px">${escapeHtml(pick(row.action_dt,'-'))}</td></tr>
         <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text3)">증상</td><td colspan="3" style="padding:8px 12px;font-weight:600;white-space:pre-wrap">${escapeHtml(pick(row.symptom,'-'))}</td></tr>

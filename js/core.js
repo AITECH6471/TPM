@@ -78,6 +78,7 @@ export function showToast(message, type = 'info') {
   toast._timer = setTimeout(() => { toast.style.opacity = '0'; }, 2800);
 }
 export function formatDate(value) { if (!value) return '-'; const d = new Date(value); if (Number.isNaN(d.getTime())) return String(value).slice(0, 10); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+export function reportCode(id, dt) { if (!id) return '-'; const y = String(dt ?? '').match(/^\d{4}/)?.[0] || new Date().getFullYear(); return `BR-${y}-${String(id).padStart(4, '0')}`; }
 export function hoursSince(value) { const d = new Date(value); if (Number.isNaN(d.getTime())) return '-'; const diff = Math.max(0, Date.now() - d.getTime()); const hours = Math.floor(diff / 3600000); const minutes = Math.floor((diff % 3600000) / 60000); return `${hours}시간 ${minutes}분`; }
 export function ensureSelectValue(id, value, placeholder = '기타') { const el = $(id); if (!el) return; const normalized = String(value ?? '').trim(); if (!normalized) { el.value = ''; return; } if (!el.options) { el.value = normalized; return; } const exists = Array.from(el.options).some((opt) => opt.value === normalized || opt.text === normalized); if (!exists) { const opt = document.createElement('option'); opt.value = normalized; opt.textContent = `${placeholder}: ${normalized}`; el.appendChild(opt); } el.value = normalized; }
 export function saveCache(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }

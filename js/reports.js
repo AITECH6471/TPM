@@ -1,4 +1,4 @@
-﻿import { state, CACHE_KEYS, $, pick, num, escapeHtml, formatDate, ensureSelectValue, normalizeStatus, saveCache, loadCache, getRows, apiFirst, uploadPhoto, renderStatusBadge, hoursSince } from './core.js';
+﻿import { state, CACHE_KEYS, $, pick, num, escapeHtml, formatDate, reportCode, ensureSelectValue, normalizeStatus, saveCache, loadCache, getRows, apiFirst, uploadPhoto, renderStatusBadge, hoursSince } from './core.js';
 
 import { openModal, closeModal } from './ui.js';
 import { loadDashboard } from './dashboard.js';
@@ -100,6 +100,7 @@ export function renderReportBoard() {
     if (body) {
       body.innerHTML = rows.map((row) => `
         <div class="kanban-card" onclick="openReportModal(${Number(pick(row.report_id, row.id, 0))})">
+          <div style="font-size:11px;color:var(--text3)">${escapeHtml(reportCode(pick(row.report_id, row.id), pick(row.report_dt, row.created_at)))}</div>
           <div style="font-weight:800">${escapeHtml(pick(row.equip_code))}</div>
           <div style="margin-top:6px;font-size:13px">${escapeHtml(pick(row.symptom, row.title, row.report_title))}</div>
           <div style="margin-top:8px;font-size:11px;color:var(--text3)">${escapeHtml(pick(row.location, '-'))} / ${escapeHtml(formatDate(pick(row.report_dt, row.created_at)))}</div>
@@ -143,7 +144,7 @@ export function removeReportPhoto() {
 export function openReportModal(reportId) {
   const row = state.reports.find((item) => Number(pick(item.report_id, item.id, 0)) === Number(reportId));
   if (!row) return;
-  $('modal-report-title').textContent = `고장 상세 #${reportId}`;
+  $('modal-report-title').textContent = `고장 상세 ${reportCode(reportId, pick(row.report_dt, row.created_at))}`;
   $('modal-report-info').innerHTML = `
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px">
       <tbody>

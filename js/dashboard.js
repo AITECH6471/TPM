@@ -1,4 +1,4 @@
-﻿import { state, CACHE_KEYS, EVAL_KEYS, $, num, pick, getRows, saveCache, loadCache, escapeHtml, formatDate, setConnection, apiFirst, showToast, hoursSince, cleanBaseUrl } from './core.js';
+﻿import { state, CACHE_KEYS, EVAL_KEYS, $, num, pick, getRows, saveCache, loadCache, escapeHtml, formatDate, reportCode, setConnection, apiFirst, showToast, hoursSince, cleanBaseUrl } from './core.js';
 import { renderChart, renderMultiLineChart } from './ui.js';
 
 export async function checkConn() {
@@ -111,7 +111,7 @@ export async function loadDashboard() {
     recentBody.innerHTML = reports.slice(0, 6).map((row) => `
       <tr>
         <td>${escapeHtml(pick(row.location, '-'))}</td>
-        <td>${escapeHtml(pick(row.report_id, row.id))}</td>
+        <td>${escapeHtml(reportCode(pick(row.report_id, row.id), row.report_dt))}</td>
         <td>${escapeHtml(pick(row.equip_code))}</td>
         <td>${escapeHtml(pick(row.equip_name, '-'))}</td>
         <td>${escapeHtml(pick(row.symptom, row.title, row.report_title))}</td>
