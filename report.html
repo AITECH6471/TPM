@@ -1885,32 +1885,11 @@
       }
     }
 
-    function getActivePage() {
-      const p = document.querySelector(".page.on");
-      return p ? p.id.replace("page-", "") : "";
-    }
-
-    function refreshActivePage() {
-      const id = getActivePage();
-      if (id === "act") loadAct();
-      else if (id === "lkp") loadLkp();
-    }
-
     function init() {
       document.getElementById("sUrl").value = BASE;
       renderSymptomSelect();
       checkConn();
       loadParts();
-
-      // 조치 입력 오버레이 열려있는지 확인 (편집 중 갱신 방지)
-      function isModalOpen() {
-        return document.getElementById("actOv")?.classList.contains("on") || false;
-      }
-
-      // 브라우저 탭 복귀 시 즉시 갱신 (오버레이 없을 때만)
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !isModalOpen()) refreshActivePage();
-      });
     }
 
     init();
