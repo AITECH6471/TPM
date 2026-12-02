@@ -133,14 +133,25 @@
     .ri { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); margin-bottom: 10px; cursor: pointer; position: relative; }
     .ri:active { transform: scale(.99); }
     .ri img { border-radius: 0 !important; }
+    .ar { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: var(--rs); padding: 8px 10px; margin-bottom: 7px; cursor: pointer; }
+    .ar:active { transform: scale(.99); }
+    .ar.hot { border-left-color: var(--red); } .ar.warm { border-left-color: var(--orange); }
+    .ar-th { width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; object-fit: cover; background: var(--surface2); }
+    .ar-t { flex: 1; min-width: 0; }
+    .ar-t b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ar-m { font-size: 11.5px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ar-m .bdg { font-size: 10.5px; padding: 0 6px; }
+    .ar-el { flex-shrink: 0; font-size: 13px; font-weight: 800; color: var(--text2); white-space: nowrap; }
+    .ar-el.r { color: var(--red); }
+    .act-sum { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--rs); padding: 10px 12px; margin-bottom: 12px; }
+    .act-sum b { display: block; font-size: 15px; }
+    .act-sum .m { font-size: 12px; color: var(--text3); margin-top: 2px; }
+    .btn-g { background: var(--green); color: #fff; }
     .ri-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .ri-code { font-size: 15px; font-weight: 700; color: var(--text); }
     .ri-bgs { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
     .ri-sym { font-size: 14px; color: var(--text); line-height: 1.5; margin: 4px 0 6px; }
     .ri-meta { font-size: 12px; color: var(--text3); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .elapsed { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-    .elapsed.e-ok { background: var(--green-light); color: var(--green); } .elapsed.e-warn { background: var(--yellow-light); color: #b45309; }
-    .elapsed.e-over { background: var(--orange-light); color: var(--orange); } .elapsed.e-crit { background: var(--red-light); color: var(--red); }
     .bdg { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--surface2); color: var(--text2); }
     .bdg-접수 { background: var(--yellow-light); color: #b45309; } .bdg-확인중, .bdg-수리중 { background: var(--primary-light); color: var(--primary); }
     .bdg-완료, .bdg-정상 { background: var(--green-light); color: var(--green); } .bdg-긴급, .bdg-고장 { background: var(--red-light); color: var(--red); }
@@ -162,7 +173,7 @@
     .sh-title { font-size: 17px; font-weight: 700; padding: 0 18px 10px; }
     .sh-body { padding: 4px 18px 10px; }
     .sh-foot { position: sticky; bottom: 0; padding: 10px 18px 14px; display: flex; gap: 8px; background: var(--surface); border-top: 1px solid var(--border); }
-    .sh-foot .btn-p { flex: 2; } .sh-foot .btn-s { flex: 1; }
+    .sh-foot .btn-p, .sh-foot .btn-g { flex: 2; } .sh-foot .btn-s { flex: 1; }
     .kv { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 5px 10px; font-size: 14px; }
     .kv dt { color: var(--text3); } .kv dd { margin: 0; font-weight: 600; word-break: break-all; }
 
@@ -487,6 +498,9 @@
         <input type="hidden" id="actRid" />
         <input type="hidden" id="actCode" />
 
+        <!-- 접수 요약: 무슨 고장인지 -->
+        <div class="act-sum" id="actSum" style="display:none"></div>
+
         <!-- 설비 사진 (라인명/설비명 위) -->
         <div id="actEquipPhotoWrap" style="display:none;margin-bottom:12px;border-radius:6px;overflow:hidden;border:1px solid var(--border);"></div>
 
@@ -617,7 +631,7 @@
 
       <div class="sh-foot">
         <button class="btn btn-s" onclick="closeAct()">취소</button>
-        <button class="btn btn-p" onclick="submitAct()">조치 저장</button>
+        <button class="btn btn-p" id="actSaveBtn" onclick="submitAct()">조치 저장</button>
       </div>
     </div>
   </div>
@@ -817,22 +831,6 @@
       ]);
 
       return mergeEquipmentWithLatestReports(equipRes.data || [], reportRes.data || []);
-    }
-
-    function elapsedHtml(dtStr) {
-      if (!dtStr) return "";
-      const m = Math.floor((Date.now() - new Date(dtStr)) / 60000);
-      let cls, txt;
-      if (m < 60) {
-        cls = "e-ok"; txt = m + "분";
-      } else if (m < 480) {
-        cls = "e-warn"; txt = Math.floor(m / 60) + "h";
-      } else if (m < 1440) {
-        cls = "e-over"; txt = Math.floor(m / 60) + "h ⚠️";
-      } else {
-        cls = "e-crit"; txt = Math.floor(m / 1440) + "일 🔴";
-      }
-      return `<span class="elapsed ${cls}">${txt} 경과</span>`;
     }
 
     function renderSymptomSelect() {
@@ -1263,46 +1261,61 @@
         return;
       }
 
+      // 미완료 목록은 급한 순: 라인정지·긴급 먼저, 그다음 오래된 순. 완료 목록은 서버 순서(최신순) 그대로
+      const isHot = (r) => String(r.line_impact || "").includes("정지") || r.priority === "긴급";
+      if (curStatusFlt !== "완료") {
+        list = [...list].sort((a, b) => (isHot(b) - isHot(a)) || (parseDt(a.report_dt) - parseDt(b.report_dt)));
+      }
+
       area.innerHTML = list.map(r => {
         const isOpen = isOpenReportStatus(r.status);
-        const late = r.report_dt && (Date.now() - new Date(r.report_dt)) > 86400000;
+        const mins = r.report_dt ? (Date.now() - parseDt(r.report_dt)) / 60000 : 0;
         const _equip = equips.find(e => e.equip_code === r.equip_code);
         const _photoUrl = normalizeDriveUrl(r.report_photo_url) || normalizeDriveUrl(r.equip_photo_url) || normalizeDriveUrl(_equip?.photo_url) || '';
-        const photoHtml = _photoUrl
-          ? `<img src="${_photoUrl}" style="width:100%;height:168px;object-fit:cover;border-radius:6px 10px 0 0;display:block;border-bottom:1px solid var(--border)">`
-          : "";
+        const edge = isOpen && isHot(r) ? "hot" : isOpen && mins >= 480 ? "warm" : "";
+        const flags = [isHot(r) && (String(r.line_impact || "").includes("정지") ? "라인정지" : "긴급")].filter(Boolean);
 
         return `
-          <div class="ri" onclick="openAct(${r.report_id || 0}, '${r.equip_code}')" style="display:flex;flex-direction:column;padding:0;overflow:hidden;">
-            ${photoHtml}
-            <div style="flex:1;min-width:0;padding:10px 14px;">
-              <div class="ri-top">
-                <span class="ri-code">${r.equip_code}</span> <span style="font-size:11px;color:var(--text3)">${reportCode(r.report_id, r.report_dt)}</span>
-                <div class="ri-bgs">
-                  ${isOpen ? `<span class="bdg bdg-${r.status}">${r.status}</span>` : '<span class="bdg bdg-완료">완료</span>'}
-                  ${late && isOpen ? '<span class="bdg bdg-긴급">지연</span>' : ""}
-                </div>
-              </div>
-              <div style="font-size:11px;color:var(--text3);margin-bottom:2px;">📍 ${r.location || "—"} · ${r.equip_name || ""}</div>
-              <div class="ri-sym" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.symptom || ""}</div>
-              <div class="ri-meta">
-                ${isOpen && r.report_dt ? elapsedHtml(r.report_dt) : ""}
-              </div>
+          <div class="ar ${edge}" onclick="openAct(${r.report_id || 0}, '${r.equip_code}')">
+            ${_photoUrl ? `<img class="ar-th" src="${_photoUrl}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="ar-th"></div>'}
+            <div class="ar-t">
+              <div class="ar-m">${reportCode(r.report_id, r.report_dt)} · <span class="bdg bdg-${r.status}">${r.status}</span>${flags.map(f => ` <span class="bdg bdg-긴급">${f}</span>`).join("")}</div>
+              <b>${r.equip_code} ${r.symptom || ""}</b>
+              <div class="ar-m">${r.location || "—"} · ${r.equip_name || ""}</div>
             </div>
+            ${isOpen && r.report_dt ? `<div class="ar-el${mins >= 1440 ? " r" : ""}">${fmtMins(mins)}</div>` : ""}
           </div>
         `;
       }).join("");
     }
+
+    // "2026-11-25 14:47:12"는 iOS Safari가 못 읽으므로 T로 바꿔 파싱
+    function parseDt(s) { return new Date(String(s || "").replace(" ", "T")).getTime() || 0; }
+    function fmtMins(m) { return m < 60 ? `${Math.floor(m)}분` : m < 1440 ? `${Math.floor(m / 60)}시간` : `${Math.floor(m / 1440)}일`; }
 
     function reportCode(id, dt) { if (!id) return "-"; const y = String(dt || "").match(/^\d{4}/)?.[0] || new Date().getFullYear(); return `BR-${y}-${String(id).padStart(4, "0")}`; }
 
     async function openAct(rid, code) {
       document.getElementById("actRid").value = rid;
       document.getElementById("actCode").value = code;
-      document.getElementById("actTitle").textContent = code;
+      const report = reports.find(r => r.report_id == rid);
+      actReportDt = report?.report_dt || "";
+      document.getElementById("actTitle").textContent = report ? `${reportCode(rid, report.report_dt)} · ${code}` : code;
       document.getElementById("actSt").selectedIndex = 0;
-      document.getElementById("actTech").value = "";
-      document.getElementById("actDt").value = "";
+      document.getElementById("actTech").value = localStorage.getItem("tpm_tech") || "";
+      document.getElementById("actDt").value = Number(report?.downtime_min) > 0 ? report.downtime_min : "";
+      setActSaveBtn();
+
+      const sum = document.getElementById("actSum");
+      if (report) {
+        const who = report.reporter && report.reporter !== "undefined" ? ` · 신고 ${escHtml(report.reporter)}` : "";
+        const mins = report.report_dt ? (Date.now() - parseDt(report.report_dt)) / 60000 : 0;
+        sum.innerHTML = `<b>${escHtml(report.symptom || report.symptom_tag || "증상 정보 없음")}</b>` +
+          `<div class="m">${escHtml(report.report_type || "")}${who} · ${escHtml(String(report.report_dt || "").slice(0, 16))}${isOpenReportStatus(report.status) && mins ? ` · ${fmtMins(mins)} 경과` : ""}</div>`;
+        sum.style.display = "block";
+      } else {
+        sum.style.display = "none";
+      }
       document.getElementById("actDetail").value = "";
       document.getElementById("actCauseGroup").selectedIndex = 0;
       document.getElementById("actCause").innerHTML = `<option value="">대분류 먼저 선택</option>`;
@@ -1314,8 +1327,6 @@
       document.getElementById("actPartSelected").innerHTML = "";
       document.getElementById("actPartAc").style.display = "none";
       actSelectedParts = [];
-
-      const report = reports.find(r => r.report_id == rid);
 
       // 설비 사진 (라인명/설비명 위)
       const _equipData = equips.find(e => e.equip_code === code);
@@ -1360,6 +1371,20 @@
       renderLinkedPartsList();
       document.getElementById("actOv").classList.add("on");
     }
+
+    let actReportDt = "";
+
+    // 완료를 고르면 비어 있는 다운타임을 접수~지금(분)으로 채운다. 손으로 고친 값은 건드리지 않는다
+    function setActSaveBtn() {
+      const done = document.getElementById("actSt").value === "완료";
+      const btn = document.getElementById("actSaveBtn");
+      btn.textContent = done ? "완료 처리" : "조치 저장";
+      btn.classList.toggle("btn-g", done);
+      btn.classList.toggle("btn-p", !done);
+      const dt = document.getElementById("actDt");
+      if (done && !dt.value && actReportDt) dt.value = Math.max(0, Math.round((Date.now() - parseDt(actReportDt)) / 60000));
+    }
+    document.getElementById("actSt").addEventListener("change", setActSaveBtn);
 
     let partsData = [];
 
@@ -1716,6 +1741,7 @@
           }
         }
 
+        if (tech) localStorage.setItem("tpm_tech", tech);
         closeAct();
         showBanner("조치를 저장했습니다.");
         loadAct();
