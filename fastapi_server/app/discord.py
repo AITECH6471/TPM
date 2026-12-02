@@ -75,7 +75,7 @@ def build_breakdown_message(report_id, b: dict, info: dict) -> dict:
     photo = _v(b.get("photo_url"), 2000)
     if photo.startswith("http"):
         embed["image"] = {"url": photo}
-    button = {"type": 2, "style": 5, "label": "조치 입력하러 가기", "url": link}  # style 5 = 링크 버튼
+    button = {"type": 2, "style": 5, "label": "조치 입력", "emoji": {"name": "🔧"}, "url": link}  # style 5 = 링크 버튼
     return {"username": "AIT 설비알림", "embeds": [embed], "components": [{"type": 1, "components": [button]}],
             "allowed_mentions": {"parse": []}}
 
