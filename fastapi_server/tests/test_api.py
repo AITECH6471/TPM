@@ -172,6 +172,20 @@ def test_report_create_sends_discord(sqllog, monkeypatch):
     assert "#7" in e["title"] and "라인정지" in e["title"] and e["color"] == 0xE53935
     assert "[L3]" in e["title"]
     assert "CNC" in e["description"] and "**증상**\n└ 누유" in e["description"]
+    btn = sent[0]["components"][0]["components"][0]
+    assert btn["style"] == 5 and btn["url"].endswith("report.html?act=7") and e["url"] == btn["url"]
+
+
+def test_discord_falls_back_without_button(monkeypatch):
+    """버튼 포함 전송이 거절되면 버튼 없이 한 번 더 보낸다."""
+    from app import discord
+    from app.config import settings
+    monkeypatch.setattr(settings, "discord_breakdown_webhook_url", "https://discord.test/hook")
+    calls = []
+    monkeypatch.setattr(discord, "post", lambda payload, url=None: calls.append((url, payload)) or len(calls) > 1)
+    assert discord.notify_breakdown(3, {"equip_code": "A-1"}, {}) is True
+    assert calls[0][0].endswith("?with_components=true") and "components" in calls[0][1]
+    assert calls[1][0] == "https://discord.test/hook" and "components" not in calls[1][1]
 
 
 def test_discord_skipped_without_url(monkeypatch):

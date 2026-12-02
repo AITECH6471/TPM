@@ -64,9 +64,10 @@ def build_breakdown_message(report_id, b: dict, info: dict) -> dict:
         f"**접수자**\n└ {reporter}",
     ]
     now = datetime.now().astimezone()
+    link = f"{settings.push_url}?act={report_id}"  # report.html이 이 접수의 조치 입력 창을 바로 연다
     embed = {
         "title": f"🚨 [{line}] 설비 고장접수 · #{report_id}" + (" · 라인정지" if stop else ""),
-        "url": settings.push_url,
+        "url": link,
         "color": _color(priority, impact),
         "description": "\n\n".join(sections)[:4000],
         "footer": {"text": f"설비 관리시스템 · {now.strftime('%m-%d %H:%M')} 접수"},
@@ -74,7 +75,9 @@ def build_breakdown_message(report_id, b: dict, info: dict) -> dict:
     photo = _v(b.get("photo_url"), 2000)
     if photo.startswith("http"):
         embed["image"] = {"url": photo}
-    return {"username": "AIT 설비알림", "embeds": [embed], "allowed_mentions": {"parse": []}}
+    button = {"type": 2, "style": 5, "label": "조치 입력하러 가기", "url": link}  # style 5 = 링크 버튼
+    return {"username": "AIT 설비알림", "embeds": [embed], "components": [{"type": 1, "components": [button]}],
+            "allowed_mentions": {"parse": []}}
 
 
 def post(payload: dict, url: str | None = None) -> bool:
@@ -98,4 +101,9 @@ def post(payload: dict, url: str | None = None) -> bool:
 def notify_breakdown(report_id, b: dict, info: dict) -> bool:
     if not settings.discord_breakdown_webhook_url.strip():
         return False
-    return post(build_breakdown_message(report_id, b, info))
+    msg = build_breakdown_message(report_id, b, info)
+    url = settings.discord_breakdown_webhook_url.strip()
+    # 일반 웹훅은 with_components=true 를 붙여야 링크 버튼이 나간다. 거절되면 버튼 없이라도 알림은 보낸다
+    if post(msg, url + ("&" if "?" in url else "?") + "with_components=true"):
+        return True
+    return post({k: v for k, v in msg.items() if k != "components"}, url)

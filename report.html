@@ -712,7 +712,7 @@
 
     function getQueryParams() {
       const params = new URLSearchParams(window.location.search);
-      return { equip: (params.get("equip") || "").trim() };
+      return { equip: (params.get("equip") || "").trim(), act: (params.get("act") || "").trim() };
     }
 
     const SET_PW = "ait1234";
@@ -737,7 +737,7 @@
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("on"));
       document.getElementById("page-" + id).classList.add("on");
       if (el) el.classList.add("on");
-      if (id === "act") loadAct();
+      if (id === "act") return loadAct();
       if (id === "in") loadAllParts();
       if (id === "lkp") loadLkp();
       if (id === "set") document.getElementById("sUrl").value = BASE;
@@ -855,6 +855,7 @@
         equips = d.data || [];
         buildLines();
         await initEquipFromQuery();
+        await initActFromQuery();
       } catch (e) {
         document.getElementById("dot").className = "dot err";
         console.error(e);
@@ -974,6 +975,16 @@
       } catch (err) {
         console.warn("설비 자동 선택 실패", err);
       }
+    }
+
+    // 디스코드 알림의 "조치 입력하러 가기" 버튼: report.html?act=접수번호 → 조치 입력 탭에서 그 접수를 바로 연다
+    async function initActFromQuery() {
+      const { act } = getQueryParams();
+      if (!act) return;
+      await go("act", document.querySelector(`.tab[onclick^="go('act'"]`));
+      const r = reports.find(x => x.report_id == act);
+      if (r) openAct(r.report_id, r.equip_code);
+      else showBanner("해당 접수를 찾을 수 없습니다.");
     }
 
     function hideRepeatList() {
