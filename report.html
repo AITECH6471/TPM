@@ -147,6 +147,23 @@
     .act-sum b { display: block; font-size: 15px; }
     .act-sum .m { font-size: 12px; color: var(--text3); margin-top: 2px; }
     .btn-g { background: var(--green); color: #fff; }
+    .act-eq { margin-bottom: 14px; }
+    .lk-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .lk-sum div { background: var(--surface2); border-radius: 8px; padding: 8px; min-width: 0; }
+    .lk-sum span { display: block; font-size: 11px; color: var(--text3); }
+    .lk-sum b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lk-sum b.rep { color: var(--red); }
+    .lk-tl { border-left: 2px solid var(--border); margin-left: 5px; padding-left: 12px; }
+    .lk-e { position: relative; padding: 4px 0 12px; }
+    .lk-e::before { content: ""; position: absolute; left: -18px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .lk-e.o { cursor: pointer; } .lk-e.o::before { background: var(--red); }
+    .lk-e .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .lk-e .m { font-size: 12px; color: var(--text3); }
+    .lk-e b { display: block; font-size: 14px; margin-top: 2px; }
+    .lk-e .go { font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .lk-e .pics { display: flex; gap: 6px; margin-top: 6px; }
+    .lk-e .pics img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .act-eq summary { font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; padding: 4px 0; min-height: 32px; }
     .ri-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .ri-code { font-size: 15px; font-weight: 700; color: var(--text); }
     .ri-bgs { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
@@ -160,7 +177,8 @@
     .fchip { flex-shrink: 0; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text3); cursor: pointer; white-space: nowrap; }
     .fchip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
     .mstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .ms { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; box-shadow: var(--shadow); }
+    .ms { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; box-shadow: var(--shadow); font: inherit; color: inherit; cursor: pointer; }
+    .ms.on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); background: var(--primary-light); }
     .ms-v { font-size: 24px; font-weight: 800; line-height: 1.15; } .ms-l { font-size: 12px; color: var(--text3); font-weight: 600; }
     .ms-v.r { color: var(--red); } .ms-v.g { color: var(--green); } .ms-v.o { color: var(--yellow); }
 
@@ -320,42 +338,28 @@
 
     <div class="page" id="page-act">
       <div class="sh-h"><div class="row"><h1>조치 입력</h1><span id="actMeta"></span></div><div class="bar"><i></i></div></div>
-      <!-- 통계 카드 -->
-      <div class="mstats">
-        <div class="ms">
+      <!-- 숫자 카드 = 필터 (미완료가 기본) -->
+      <div class="mstats" id="msRow">
+        <button type="button" class="ms on" data-f="" onclick="sflt('')">
           <div class="ms-v r" id="cOpen">—</div>
           <div class="ms-l">미완료</div>
-        </div>
-        <div class="ms">
+        </button>
+        <button type="button" class="ms" data-f="over" onclick="sflt('over')">
           <div class="ms-v o" id="cOver">—</div>
           <div class="ms-l">24시간 초과</div>
-        </div>
-        <div class="ms">
+        </button>
+        <button type="button" class="ms" data-f="완료" onclick="sflt('완료')">
           <div class="ms-v g" id="cDone">—</div>
           <div class="ms-l">완료</div>
-        </div>
+        </button>
       </div>
 
-      <!-- 상태 필터 칩 -->
-      <div class="frow" id="sfRow">
-        <button class="fchip on" onclick="sflt('',this)">전체</button>
-        <button class="fchip" onclick="sflt('접수',this)">접수</button>
-        <button class="fchip" onclick="sflt('확인중',this)">확인중</button>
-        <button class="fchip" onclick="sflt('수리중',this)">수리중</button>
-        <button class="fchip" onclick="sflt('완료',this)">완료</button>
-      </div>
-
-      <!-- 연/월 필터 -->
-      <div style="display:flex;gap:8px;padding:0 0 10px;">
-        <select class="fc" id="actYear" onchange="renderAct()" style="flex:1;font-size:14px;padding:9px 10px"></select>
-        <select class="fc" id="actMonth" onchange="renderAct()" style="flex:1;font-size:14px;padding:9px 10px">
-          <option value="">전체 월</option>
-          <option value="01">1월</option><option value="02">2월</option><option value="03">3월</option>
-          <option value="04">4월</option><option value="05">5월</option><option value="06">6월</option>
-          <option value="07">7월</option><option value="08">8월</option><option value="09">9월</option>
-          <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
-        </select>
-      </div>
+      <select class="fc" id="actPeriod" onchange="renderAct()" style="font-size:14px;padding:9px 10px;margin-bottom:10px">
+        <option value="m0">기간: 이번 달</option>
+        <option value="m1">기간: 지난달</option>
+        <option value="y0" selected>기간: 올해</option>
+        <option value="">기간: 전체</option>
+      </select>
 
       <div id="actArea">
         <div class="empty">
@@ -501,8 +505,11 @@
         <!-- 접수 요약: 무슨 고장인지 -->
         <div class="act-sum" id="actSum" style="display:none"></div>
 
-        <!-- 설비 사진 (라인명/설비명 위) -->
-        <div id="actEquipPhotoWrap" style="display:none;margin-bottom:12px;border-radius:6px;overflow:hidden;border:1px solid var(--border);"></div>
+        <!-- 고장접수 사진 (요약 바로 아래) -->
+        <div id="actReportPhotoWrap" style="display:none;margin-bottom:14px;">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;">📷 고장접수 사진</div>
+          <img id="actReportPhotoImg" src="" style="width:100%;max-height:200px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block;" />
+        </div>
 
         <!-- 라인명 + 설비명 정보 -->
         <div id="actEquipInfo" style="display:none;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:14px;">
@@ -524,6 +531,12 @@
           </div>
         </div>
 
+        <details class="act-eq" id="actEqDetails">
+          <summary>설비 사진 보기</summary>
+        <!-- 설비 사진: 눌렀을 때만 -->
+        <div id="actEquipPhotoWrap" style="display:none;margin-top:8px;border-radius:6px;overflow:hidden;border:1px solid var(--border);"></div>
+        </details>
+
         <div class="fg">
           <label class="fl">상태 <span style="color:var(--red)">*</span></label>
           <div class="seg4" id="actStSeg"></div>
@@ -534,22 +547,6 @@
             <option>수리중</option>
             <option>완료</option>
           </select>
-        </div>
-
-        <div class="fg">
-          <label class="fl">조치자</label>
-          <input class="fc" id="actTech" placeholder="이름" />
-        </div>
-
-        <div class="fg">
-          <label class="fl">다운타임(분)</label>
-          <input class="fc" id="actDt" type="number" placeholder="0" />
-        </div>
-
-        <!-- 고장접수 사진 (다운타임 아래) -->
-        <div id="actReportPhotoWrap" style="display:none;margin-bottom:14px;">
-          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;">📷 고장접수 사진</div>
-          <img id="actReportPhotoImg" src="" style="width:100%;max-height:200px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block;" />
         </div>
 
         <div class="fg">
@@ -583,16 +580,6 @@
         </div>
 
         <div class="fg">
-          <label class="fl">조치 사진 <span style="color:var(--text3);font-size:9px">선택</span></label>
-          <div class="pz" onclick="document.getElementById('actPhotoInput').click()" style="cursor:pointer;">
-            <input type="file" id="actPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="onActPhoto(this)" />
-            <div class="pz-txt" id="actPhotoTxt">사진 촬영 / 파일 선택</div>
-            <img id="actPhotoPrev" class="photo-preview" alt="" style="display:none;" />
-          </div>
-          <div id="actUpSt" class="upst" style="display:none;margin-top:6px;"></div>
-        </div>
-
-        <div class="fg">
           <label class="fl">사용 부품 <span style="color:var(--text3);font-size:9px">선택</span></label>
           <!-- 연결된 부품 칩 (빠른 선택용) -->
           <div id="actLinkedPartsList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;min-height:0;"></div>
@@ -607,7 +594,27 @@
           <div id="actPartSelected" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
         </div>
 
-        <div style="background:#fff5f5;border-radius:6px;padding:12px;margin-top:4px;display:flex;flex-direction:column;gap:10px;">
+        <div class="fg">
+          <label class="fl">조치 사진 <span style="color:var(--text3);font-size:9px">선택</span></label>
+          <div class="pz" onclick="document.getElementById('actPhotoInput').click()" style="cursor:pointer;">
+            <input type="file" id="actPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="onActPhoto(this)" />
+            <div class="pz-txt" id="actPhotoTxt">사진 촬영 / 파일 선택</div>
+            <img id="actPhotoPrev" class="photo-preview" alt="" style="display:none;" />
+          </div>
+          <div id="actUpSt" class="upst" style="display:none;margin-top:6px;"></div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">조치자</label>
+          <input class="fc" id="actTech" placeholder="이름" />
+        </div>
+
+        <div class="fg">
+          <label class="fl">다운타임(분)</label>
+          <input class="fc" id="actDt" type="number" placeholder="0" />
+        </div>
+
+        <div id="actDlyBox" style="background:#fff5f5;border-radius:6px;padding:12px;margin-top:4px;display:flex;flex-direction:column;gap:10px;">
           <div class="fg" style="margin:0">
             <label class="fl">지연 분류 <span style="color:var(--red);font-size:9px">지연시 필수</span></label>
             <div class="chips" id="actDlyChips"></div>
@@ -1197,19 +1204,6 @@
       document.querySelector('#typeC .chip[data-v="설비고장"]').classList.add("c-on");
     }
 
-    function initActYearOptions() {
-      const sel = document.getElementById("actYear");
-      if (!sel || sel.options.length > 1) return;
-      const cur = new Date().getFullYear();
-      sel.innerHTML = '<option value="">전체 년도</option>';
-      for (let y = cur; y >= cur - 3; y--) {
-        const opt = document.createElement('option');
-        opt.value = String(y); opt.textContent = `${y}년`;
-        sel.appendChild(opt);
-      }
-      sel.value = String(cur);
-    }
-
     async function loadAct() {
       document.getElementById("actArea").innerHTML = `<div class="empty"><div class="empty-ico">⏳</div>불러오는 중...</div>`;
       try {
@@ -1217,39 +1211,48 @@
         reports = (res.data || [])
           .filter(r => !String(r.report_type || '').includes('PM') && !String(r.symptom || '').includes('정기점검'))
           .map(r => ({ ...r, status: normalizeStatus(r.status) }));
-        initActYearOptions();
         renderAct();
       } catch {
         document.getElementById("actArea").innerHTML = `<div class="empty"><div class="empty-ico">❌</div>로드 실패</div>`;
       }
     }
 
-    function sflt(v, el) {
-      curStatusFlt = v;
-      document.querySelectorAll(".fchip").forEach(c => c.classList.remove("on"));
-      el.classList.add("on");
+    // 같은 카드를 다시 누르면 기본(미완료)으로 돌아간다
+    function sflt(v) {
+      curStatusFlt = curStatusFlt === v ? "" : v;
+      document.querySelectorAll("#msRow .ms").forEach(c => c.classList.toggle("on", c.dataset.f === curStatusFlt));
       renderAct();
     }
 
+    // 기간 값 → report_dt 앞부분 ("2026-12", "2026")
+    function periodPrefix(v) {
+      const d = new Date(), p = (n) => String(n).padStart(2, "0");
+      if (v === "m0") return `${d.getFullYear()}-${p(d.getMonth() + 1)}`;
+      if (v === "m1") { d.setDate(1); d.setMonth(d.getMonth() - 1); return `${d.getFullYear()}-${p(d.getMonth() + 1)}`; }
+      if (v === "y0") return String(d.getFullYear());
+      return "";
+    }
+
     function renderAct() {
-      const year = document.getElementById("actYear")?.value || "";
-      const month = document.getElementById("actMonth")?.value || "";
+      const prefix = periodPrefix(document.getElementById("actPeriod")?.value || "");
       let list = reports;
 
       if (lockedEquipCode) list = list.filter(r => r.equip_code === lockedEquipCode);
-      if (year) list = list.filter(r => (r.report_dt || "").startsWith(year));
-      if (month) list = list.filter(r => (r.report_dt || "").slice(5, 7) === month);
+      if (prefix) list = list.filter(r => (r.report_dt || "").startsWith(prefix));
 
-      // 통계는 연/월 필터 기준 전체 (완료 포함)
+      // 통계는 기간 기준 전체 (완료 포함)
+      const isOver = (r) => isOpenReportStatus(r.status) && r.report_dt && (Date.now() - parseDt(r.report_dt)) > 86400000;
       const open = list.filter(r => isOpenReportStatus(r.status)).length;
-      const over = list.filter(r => isOpenReportStatus(r.status) && r.report_dt && (Date.now() - new Date(r.report_dt)) > 86400000).length;
+      const over = list.filter(isOver).length;
       const done = list.filter(r => r.status === '완료').length;
       document.getElementById("cOpen").textContent = open;
       document.getElementById("cOver").textContent = over;
       document.getElementById("cDone").textContent = done;
 
       // 카드 목록: 기본은 미완료만, '완료' 버튼 클릭 시에만 완료 표시
-      if (curStatusFlt) {
+      if (curStatusFlt === "over") {
+        list = list.filter(isOver);
+      } else if (curStatusFlt) {
         list = list.filter(r => r.status === curStatusFlt);
       } else {
         list = list.filter(r => isOpenReportStatus(r.status));
@@ -1339,6 +1342,13 @@
         equipPhotoWrap.innerHTML = '';
         equipPhotoWrap.style.display = 'none';
       }
+      const eqDetails = document.getElementById('actEqDetails');
+      eqDetails.open = false;
+      eqDetails.style.display = equipPhotoUrl ? '' : 'none';
+
+      // 지연 분류는 접수 후 24시간이 지난 미완료 건에만
+      const lateMins = report?.report_dt ? (Date.now() - parseDt(report.report_dt)) / 60000 : 0;
+      document.getElementById('actDlyBox').style.display = isOpenReportStatus(report?.status) && lateMins >= 1440 ? 'flex' : 'none';
 
       // 고장접수 사진 (다운타임 아래)
       const reportPhotoUrl = normalizeDriveUrl(report?.report_photo_url);
@@ -1784,33 +1794,32 @@
         return;
       }
 
+      // 미완료가 있는 설비 먼저, 그다음 최근 고장일 순 (고장 이력 없는 설비는 맨 뒤)
+      list = [...list].sort((a, b) =>
+        ((b.open_reports || 0) > 0) - ((a.open_reports || 0) > 0) ||
+        String(b.last_report_dt || "").localeCompare(String(a.last_report_dt || "")));
+
       area.innerHTML = list.map(e => {
         const lookupStatus = isOpenReportStatus(e.latest_status) ? (e.latest_status || "접수") : (e.status || e.latest_status || "정상");
         const _lkpPhoto = normalizeDriveUrl(e.photo_url);
-        const photoHtml = _lkpPhoto
-          ? `<img src="${_lkpPhoto}" style="width:100%;height:168px;object-fit:cover;border-radius:6px 10px 0 0;display:block;border-bottom:1px solid var(--border)">`
-          : "";
-
+        const open = e.open_reports || 0;
         return `
-          <div class="ri" style="display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer" onclick="showEquipLkpDetail('${(e.equip_code||'').replace(/'/g,"\\'")}')">
-            ${photoHtml}
-            <div style="flex:1;min-width:0;padding:10px 14px;">
-              <div class="ri-top">
-                <span class="ri-code">${e.equip_code}</span>
-                <div class="ri-bgs">
-                  <span class="bdg bdg-${lookupStatus}">${lookupStatus}</span>
-                </div>
-              </div>
-              <div style="font-size:11px;color:var(--text3);margin-bottom:2px;">📍 ${e.location || "—"} · ${e.equip_name || ""}</div>
-              <div class="ri-meta">
-                <span>📊 이력 ${e.total_reports || 0}건</span>
-                <span style="color:var(--red)">미완료 ${e.open_reports || 0}건</span>
-                ${e.last_report_dt ? `<span>📅 ${e.last_report_dt.slice(0, 10)}</span>` : ""}
-              </div>
+          <div class="ar ${open ? "hot" : ""}" onclick="showEquipLkpDetail('${escHtml(String(e.equip_code || "").replace(/'/g, "\\'"))}')">
+            ${_lkpPhoto ? `<img class="ar-th" src="${_lkpPhoto}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="ar-th"></div>'}
+            <div class="ar-t">
+              <div class="ar-m">${escHtml(e.location || "—")} · 이력 ${e.total_reports || 0}건${e.last_report_dt ? ` · 최근 ${escHtml(String(e.last_report_dt).slice(0, 10))}` : ""}</div>
+              <b>${escHtml(e.equip_code)} ${escHtml(e.equip_name || "")}</b>
             </div>
+            ${open ? `<span class="bdg bdg-긴급">미완료 ${open}</span>` : `<span class="bdg bdg-${escHtml(lookupStatus)}">${escHtml(lookupStatus)}</span>`}
           </div>
         `;
       }).join("");
+    }
+
+    // 이력에서 미완료 건을 누르면 조치 시트를 연다 (조치 목록을 아직 안 불러왔으면 먼저 불러옴)
+    async function openActFromLkp(rid, code) {
+      if (!reports.some(r => r.report_id == rid)) await loadAct();
+      openAct(rid, code);
     }
 
     async function showEquipLkpDetail(equipCode) {
@@ -1822,19 +1831,35 @@
         const history = res.history || eq.history || res.report_history || [];
         const rows = Array.isArray(history) ? history : (history.data || []);
 
-        const statusColor = { '접수': 'var(--primary)', '확인중': 'var(--orange)', '수리중': 'var(--red)', '완료': 'var(--green)' };
-        const histHtml = rows.length ? rows.map(r => {
-          const st = r.status || '접수';
-          const clr = statusColor[st] || 'var(--text2)';
+        // 조치가 여러 번이면 같은 접수가 여러 줄로 오므로 접수당 최신 조치 한 줄만 남긴다
+        const seen = new Set();
+        const items = rows.filter(r => !seen.has(r.report_id) && seen.add(r.report_id));
+        const yearAgo = Date.now() - 365 * 86400000;
+        const recent = items.filter(r => parseDt(r.report_dt) >= yearAgo);
+        const dts = recent.map(r => Number(r.downtime_min) || 0).filter(m => m > 0);
+        const tagCount = {};
+        recent.forEach(r => { const k = r.symptom_tag || r.symptom; if (k) tagCount[k] = (tagCount[k] || 0) + 1; });
+        const top = Object.entries(tagCount).sort((a, b) => b[1] - a[1])[0];
+        const sumHtml = `
+          <div class="lk-sum">
+            <div><span>최근 1년 고장</span><b>${recent.length}건</b></div>
+            <div><span>평균 다운타임</span><b>${dts.length ? Math.round(dts.reduce((a, b) => a + b, 0) / dts.length) + "분" : "기록 없음"}</b></div>
+            <div><span>최다 증상</span><b class="${top && top[1] > 1 ? "rep" : ""}">${top ? `${escHtml(top[0])} ${top[1]}회` : "—"}</b></div>
+          </div>`;
+
+        const histHtml = items.length ? items.map(r => {
+          const st = normalizeStatus(r.status || '접수');
+          const open = isOpenReportStatus(st);
+          const pics = [r.report_photo, r.action_photo].map(normalizeDriveUrl).filter(Boolean);
+          const who = [r.action_detail, r.technician].filter(v => v && v !== 'undefined').map(escHtml).join(' · ');
           return `
-            <div style="padding:10px 0;border-bottom:1px solid var(--border)">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                <span style="font-size:11px;color:var(--text3)">${(r.report_dt||r.created_at||'').slice(0,16)}</span>
-                <span style="font-size:11px;font-weight:700;color:${clr}">${st}</span>
-              </div>
-              <div style="font-size:13px;font-weight:600">${r.symptom||r.title||r.report_title||'—'}</div>
-              ${r.action_detail ? `<div style="font-size:12px;color:var(--text2);margin-top:3px">📋 ${r.action_detail}</div>` : ''}
-              <div style="font-size:11px;color:var(--text3);margin-top:3px">${r.report_type||''} ${r.reporter ? '· 신고: '+r.reporter : ''} ${r.technician ? '· 조치: '+r.technician : ''}</div>
+            <div class="lk-e ${open ? "o" : ""}" ${open ? `onclick="openActFromLkp(${Number(r.report_id) || 0}, '${escHtml(String(equipCode).replace(/'/g, "\\'"))}')"` : ""}>
+              <div class="row"><span class="m">${reportCode(r.report_id, r.report_dt)} · ${escHtml(String(r.report_dt || "").slice(0, 10))}</span>
+                ${open ? `<span class="bdg bdg-${escHtml(st)}">${escHtml(st)} ›</span>` : `<span class="m">${Number(r.downtime_min) > 0 ? `${Number(r.downtime_min)}분` : ""}</span>`}</div>
+              <b>${escHtml(r.symptom || r.symptom_tag || '—')}</b>
+              ${who ? `<div class="m">${who}</div>` : ""}
+              ${open ? '<div class="go">눌러서 조치 입력</div>' : ""}
+              ${pics.length ? `<div class="pics">${pics.map(u => `<a href="${u}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><img src="${u}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
             </div>`;
         }).join('') : `<div style="padding:16px 0;text-align:center;color:var(--text3)">수리 &amp; 개선 &amp; 점검 이력 없음</div>`;
 
@@ -1848,8 +1873,9 @@
             <div style="font-size:12px;color:var(--text3);margin-top:4px">📍 ${eq.location || eq.install_loc || '—'} &nbsp;·&nbsp; 담당: ${eq.manager || eq.owner || '—'}</div>
           </div>
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:8px">📋 수리 &amp; 개선 &amp; 점검 이력 (${rows.length}건)</div>
-            ${histHtml}
+            ${sumHtml}
+            <div style="font-size:13px;font-weight:700;margin:12px 0 8px">📋 수리 &amp; 개선 &amp; 점검 이력 (${items.length}건)</div>
+            <div class="lk-tl">${histHtml}</div>
           </div>`;
       } catch (err) {
         area.innerHTML = `
