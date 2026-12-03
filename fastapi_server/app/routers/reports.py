@@ -133,6 +133,16 @@ def history_update(b: dict = Body(default_factory=dict)):
 
 @r.post("/report/delete")
 def history_delete(b: dict = Body(default_factory=dict)):
-    """접수 삭제. action_history는 FK ON DELETE CASCADE로 함께 삭제된다."""
-    x("DELETE FROM breakdown_report WHERE report_id=%s", (b.get("report_id"),))
+    """접수 삭제. action_history는 FK ON DELETE CASCADE로 함께 삭제된다.
+    그 설비에 미완료 접수가 더 없으면 '접수/확인중/수리중'으로 남은 설비 상태를 '정상'으로 돌린다."""
+    rid = b.get("report_id")
+    with tx() as cur:
+        cur.execute("SELECT equip_code FROM breakdown_report WHERE report_id=%s", (rid,))
+        code = (cur.fetchone() or {}).get("equip_code")
+        cur.execute("DELETE FROM breakdown_report WHERE report_id=%s", (rid,))
+        if code:
+            cur.execute(
+                """UPDATE equipment SET status='정상' WHERE equip_code=%s AND status IN ('접수','확인중','수리중')
+                     AND NOT EXISTS (SELECT 1 FROM breakdown_report WHERE equip_code=%s AND status<>'완료')""",
+                (code, code))
     return {"success": True}

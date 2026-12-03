@@ -181,6 +181,20 @@ export async function submitAction() {
   } catch (error) { alert(`조치 저장 실패: ${error.message}`); }
 }
 
+// 잘못 올라간 접수(테스트·중복)를 지운다. 조치 이력도 함께 지워지고 MTTR 등 통계에서도 빠진다
+export async function deleteReport() {
+  const id = num($('act-report-id').value);
+  const row = state.reports.find((item) => Number(pick(item.report_id, item.id, 0)) === id);
+  if (!id || !confirm(`${reportCode(id, pick(row?.report_dt, row?.created_at))} 접수를 삭제할까요?
+조치 이력도 함께 지워지며 되돌릴 수 없습니다.`)) return;
+  try {
+    await apiFirst(['report/delete'], { method: 'POST', body: JSON.stringify({ report_id: id }) });
+    closeModal('modal-report');
+    await loadReports();
+    if (state.currentPage === 'page-dashboard') await loadDashboard();
+  } catch (error) { alert(`삭제 실패: ${error.message}`); }
+}
+
 // ── 신규 고장 접수 (관리자) ───────────────────────────────
 export function openReportNewModal() {
   const sel = $('new-rep-equip');

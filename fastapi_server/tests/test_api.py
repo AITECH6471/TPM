@@ -148,7 +148,7 @@ def test_sql_placeholders_match(sqllog, method, path, body):
 
 def test_history_delete_uses_cascade(sqllog):
     TestClient(app).post("/report/delete", json={"report_id": 5})
-    assert sqllog == ["DELETE FROM breakdown_report WHERE report_id=%s"]
+    assert "DELETE FROM breakdown_report WHERE report_id=%s" in sqllog
 
 
 def test_cors_preflight():

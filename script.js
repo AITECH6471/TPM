@@ -2,7 +2,7 @@
 import { registerRefreshers, showPage, refreshCurrent, openModal, closeModal } from './js/ui.js';
 import { checkConn, saveConfig, testConn, loadRemoteSettings, renderEvaluationSelects, calcTotalScore, loadDashboard } from './js/dashboard.js';
 import { loadEquipment, filterEquipList, openEquipForm, openEquipDetail, enableEditMode, saveEquipment, confirmDeleteEquip, uploadEquipPhoto, removeEquipPhoto, exportEquipToCSV, openHistorySlideOver, closeHistorySlideOver, submitHistoryAction, deleteHistoryReport, openHistoryAdd, openHistoryEdit, showQR, loadEquipFormParts, addEquipFormPart, toggleEquipIdle, setEquipTab, togglePMTarget, loadEquipSubItems, addEquipSubItem, deleteEquipSubItem, uploadSubItemPhoto, updateSubItemPhoto, openPhotoModal } from './js/equipment.js';
-import { loadReports, openReportModal, submitAction, uploadReportPhoto, removeReportPhoto, openReportNewModal, submitNewReport, renderReportBoard, addReportYear } from './js/reports.js';
+import { loadReports, openReportModal, submitAction, deleteReport, uploadReportPhoto, removeReportPhoto, openReportNewModal, submitNewReport, renderReportBoard, addReportYear } from './js/reports.js';
 import { loadParts, renderPartsList, showPartUsage, openPartsMasterForm, savePartsMaster, openPartsIn, savePartsIn, openPartsOut, savePartsOut, openPartsEquipLink, renderPELList, filterPELList, togglePELSuggest, removePELLink, savePartsEquipLink, openPartsHistory, closePartsHistory, syncPartsPhotoPreview, uploadPartsPhoto, removePartsPhoto } from './js/parts.js';
 import { initPM, loadPM } from './js/pm.js';
 import { loadStats } from './js/stats.js';
@@ -24,6 +24,7 @@ function bindGlobals() {
     removeEquipPhoto,
     openReportModal,
     submitAction,
+    deleteReport,
     uploadReportPhoto,
     removeReportPhoto,
     openReportNewModal,
