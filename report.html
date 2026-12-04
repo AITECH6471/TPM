@@ -561,27 +561,6 @@
             </div>
           </div>
 
-        <div id="actDlyBox" style="background:#fff5f5;border-radius:6px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;">
-          <div class="fg" style="margin:0">
-            <label class="fl">지연 분류 <span style="color:var(--red);font-size:9px">지연시 필수</span></label>
-            <div class="chips" id="actDlyChips"></div>
-            <select class="fc mir-src" id="actDlyCat">
-              <option value="">해당없음</option>
-              <option>부품미입고</option>
-              <option>외주대기</option>
-              <option>자재부족</option>
-              <option>인력부족</option>
-              <option>타부서협조</option>
-              <option>우선순위조정</option>
-              <option>기타</option>
-            </select>
-          </div>
-          <div class="fg" id="dlyReasonWrap" style="display:none;margin:0">
-            <label class="fl">지연 사유 상세 <span style="color:var(--red)">*</span></label>
-            <input class="fc" id="actDlyReason" placeholder="구체적인 지연 사유를 입력하세요" />
-          </div>
-        </div>
-
           <details class="card adv" id="actMore" style="overflow:visible">
             <summary>더 입력 · 부품, 사진, 다운타임</summary>
             <div class="card-b">
@@ -1327,18 +1306,11 @@
       document.getElementById("actDetail").value = "";
       document.getElementById("actCauseGroup").selectedIndex = 0;
       onCauseGroupChange();
-      document.getElementById("actDlyCat").selectedIndex = 0;
-      document.getElementById("actDlyReason").value = "";
-      document.getElementById("dlyReasonWrap").style.display = "none";
 
       document.getElementById("actPartSearch").value = "";
       document.getElementById("actPartSelected").innerHTML = "";
       document.getElementById("actPartAc").style.display = "none";
       actSelectedParts = [];
-
-      // 지연 분류는 접수 후 24시간이 지난 미완료 건에만
-      const lateMins = report?.report_dt ? (Date.now() - parseDt(report.report_dt)) / 60000 : 0;
-      document.getElementById('actDlyBox').style.display = isOpenReportStatus(report?.status) && lateMins >= 1440 ? 'flex' : 'none';
 
       document.getElementById('actLinkedPartsList').innerHTML = '<span style="font-size:11px;color:var(--text3);">불러오는 중...</span>';
       await Promise.all([loadParts(code), loadAllParts()]);
@@ -1619,12 +1591,6 @@
       if (inp) inp.value = "";
     }
 
-    document.addEventListener("change", (e) => {
-      if (e.target && e.target.id === "actDlyCat") {
-        document.getElementById("dlyReasonWrap").style.display = e.target.value ? "block" : "none";
-      }
-    });
-
     function onCauseGroupChange() {
       const group = document.getElementById("actCauseGroup").value;
       const sel = document.getElementById("actCause");
@@ -1644,8 +1610,6 @@
       const cause = document.getElementById("actCause").value.trim();
       const detail = document.getElementById("actDetail").value.trim();
       const dt = document.getElementById("actDt").value;
-      const dlyCat = document.getElementById("actDlyCat").value;
-      const dlyRsn = document.getElementById("actDlyReason").value.trim();
 
       if (!status) {
         alert("상태를 변경해주세요.\n접수 상태에서는 반드시 상태 변경 후 저장해야 합니다.");
@@ -1659,11 +1623,6 @@
 
       if (!detail) {
         alert("조치 내용을 입력해주세요");
-        return;
-      }
-
-      if (dlyCat && !dlyRsn) {
-        alert("지연 사유 상세를 입력해주세요");
         return;
       }
 
@@ -1686,8 +1645,6 @@
             action_detail: detail,
             photo_url: actPhotoUrl || null,
             downtime_min: parseInt(dt, 10) || 0,
-            delay_reason: dlyRsn,
-            delay_type: dlyCat,
             used_parts: actSelectedParts.map(p => ({
               equip_spare_id: p.equip_spare_id > 0 ? p.equip_spare_id : null,
               part_master_id: p.id,
@@ -2087,11 +2044,10 @@
       $id("regBody").style.display = hasEq ? "block" : "none";
       $id("regProg").style.width = `${([locked || !!line.value, hasEq, hasSym].filter(Boolean).length / 3) * 100}%`;
 
-      // 조치 입력: 상태 버튼, 지연 분류 칩, 원인을 고르면 나머지 펼치기 + 진행 줄
+      // 조치 입력: 상태 버튼, 원인을 고르면 나머지 펼치기 + 진행 줄
       const st = $id("actSt"), hasCause = !!$id("actCause").value;
       $id("actStSeg").innerHTML = [...st.options].map((o) =>
         `<button type="button" aria-pressed="${st.value === o.value}" onclick="pickSelect('actSt', '${o.value}')">${o.value}</button>`).join("");
-      $id("actDlyChips").innerHTML = optionButtons("actDlyCat", "mchip", true);
       $id("actRest").style.display = hasCause ? "block" : "none";
       $id("actProg").style.width = `${([!!$id("actCauseGroup").value, hasCause, !!$id("actDetail").value.trim()].filter(Boolean).length / 3) * 100}%`;
 
