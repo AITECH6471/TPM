@@ -86,14 +86,9 @@
     .tile:active { transform: scale(.96); }
     .tile small { display: block; font-size: 11px; font-weight: 500; opacity: .7; }
     .tile[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, .3); }
-    .tiles.sm .tile { min-height: 44px; font-size: 13.5px; }
     .mchip { border: 1px solid #cbd5e1; background: var(--surface); color: var(--text); border-radius: 99px; padding: 8px 13px; min-height: 38px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .mchip[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
     .mchip.more { color: var(--primary); }
-    .seg4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-    .seg4 button { border: 0; border-top: 4px solid var(--border); background: none; padding: 7px 0 2px; font-size: 13.5px; font-weight: 700; color: var(--text3); text-align: left; cursor: pointer; }
-    .seg4 button.past { border-top-color: var(--primary); color: var(--text); }
-    .seg4 button[aria-pressed="true"] { border-top-color: var(--primary); color: var(--primary); }
     .eqbtn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 11px 12px; margin-bottom: 7px; cursor: pointer; color: var(--text); }
     .eqbtn b { display: block; font-size: 15px; } .eqbtn span { display: block; font-size: 12.5px; color: var(--text3); }
     .eqbtn:active { transform: scale(.99); }
@@ -143,11 +138,7 @@
     .ar-m .bdg { font-size: 10.5px; padding: 0 6px; }
     .ar-el { flex-shrink: 0; font-size: 13px; font-weight: 800; color: var(--text2); white-space: nowrap; }
     .ar-el.r { color: var(--red); }
-    .act-sum { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--rs); padding: 10px 12px; margin-bottom: 12px; }
-    .act-sum b { display: block; font-size: 15px; }
-    .act-sum .m { font-size: 12px; color: var(--text3); margin-top: 2px; }
     .btn-g { background: var(--green); color: #fff; }
-    .act-eq { margin-bottom: 14px; }
     .lk-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .lk-sum div { background: var(--surface2); border-radius: 8px; padding: 8px; min-width: 0; }
     .lk-sum span { display: block; font-size: 11px; color: var(--text3); }
@@ -163,7 +154,6 @@
     .lk-e .go { font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 2px; }
     .lk-e .pics { display: flex; gap: 6px; margin-top: 6px; }
     .lk-e .pics img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block; }
-    .act-eq summary { font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; padding: 4px 0; min-height: 32px; }
     .ri-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .ri-code { font-size: 15px; font-weight: 700; color: var(--text); }
     .ri-bgs { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
@@ -194,6 +184,20 @@
     .sh-foot .btn-p, .sh-foot .btn-g { flex: 2; } .sh-foot .btn-s { flex: 1; }
     .kv { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 5px 10px; font-size: 14px; }
     .kv dt { color: var(--text3); } .kv dd { margin: 0; font-weight: 600; word-break: break-all; }
+
+    /* 조치 입력: 발생 등록과 같은 화면 모양 (상단 헤더·하단 탭은 그대로 보인다) */
+    #actOv { top: 52px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); background: none; }
+    #actOv .sheet { display: flex; flex-direction: column; height: 100%; max-height: none; overflow: hidden; border-radius: 0; box-shadow: none; padding: 0; background: var(--bg); animation: none; }
+    #actOv .sh-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; }
+    #actOv select.fc { -webkit-appearance: auto; appearance: auto; min-height: 48px; }
+    #actOv select.fc:disabled { background: var(--surface2); color: var(--text3); }
+    .act-card { display: flex; gap: 12px; align-items: center; padding: 12px; }
+    .act-card img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); display: block; }
+    #actTitle { font-size: 11.5px; color: var(--text3); }
+    #actSum b { display: block; font-size: 15px; } #actSum .m { font-size: 12.5px; color: var(--text2); }
+    .seg3 { display: flex; gap: 2px; background: var(--border); border-radius: 12px; padding: 3px; margin-bottom: 10px; }
+    .seg3 button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 700; color: var(--text2); cursor: pointer; }
+    .seg3 button[aria-pressed="true"] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
 
     .empty { text-align: center; padding: 34px 16px; color: var(--text3); font-size: 14px; }
     .empty-ico { font-size: 30px; margin-bottom: 6px; }
@@ -495,90 +499,92 @@
 
   <div class="ov" id="actOv">
     <div class="sheet">
-      <div class="sh-handle"></div>
-      <div class="sh-title" id="actTitle">조치 입력</div>
-
       <div class="sh-body">
+        <div class="sh-h"><div class="row"><h1>조치 입력</h1><span>원인·조치 내용만 필수</span></div><div class="bar"><i id="actProg" style="width:0%"></i></div></div>
         <input type="hidden" id="actRid" />
         <input type="hidden" id="actCode" />
 
-        <!-- 접수 요약: 무슨 고장인지 -->
-        <div class="act-sum" id="actSum" style="display:none"></div>
-
-        <!-- 고장접수 사진 (요약 바로 아래) -->
-        <div id="actReportPhotoWrap" style="display:none;margin-bottom:14px;">
-          <div style="font-size:11px;color:var(--text3);margin-bottom:6px;">📷 고장접수 사진</div>
-          <img id="actReportPhotoImg" src="" style="width:100%;max-height:200px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block;" />
+        <!-- 접수 요약: 어느 설비의 무슨 고장인지 -->
+        <div class="card act-card">
+          <a id="actSumPhoto" target="_blank" rel="noopener" style="display:none"><img id="actSumImg" alt="접수 사진" /></a>
+          <div style="min-width:0">
+            <div id="actTitle"></div>
+            <div id="actSum"></div>
+          </div>
         </div>
 
-        <!-- 라인명 + 설비명 정보 -->
-        <div id="actEquipInfo" style="display:none;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div>
-              <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">라인명</div>
-              <div id="actEquipLocation" style="font-size:13px;font-weight:700;color:var(--text);">—</div>
+        <div class="seg3" id="actStSeg"></div>
+        <select class="fc mir-src" id="actSt">
+          <option>확인중</option>
+          <option>수리중</option>
+          <option>완료</option>
+        </select>
+
+        <div class="card">
+          <div class="card-b" style="padding-top:14px">
+            <div class="fg">
+              <label class="fl" for="actCauseGroup">원인 대분류 <span style="color:var(--red)">*</span></label>
+              <select class="fc" id="actCauseGroup" onchange="onCauseGroupChange()">
+                <option value="">선택하세요</option>
+                <option value="기계">1. 기계</option>
+                <option value="전기">2. 전기</option>
+                <option value="제어/센서">3. 제어/센서</option>
+                <option value="부품/자재">4. 부품/자재</option>
+                <option value="작업조건">5. 작업조건</option>
+                <option value="작업자">6. 작업자</option>
+                <option value="외주/공급">7. 외주/공급</option>
+                <option value="예방보전">8. 예방보전</option>
+                <option value="기타">9. 기타</option>
+              </select>
             </div>
-            <div style="width:1px;height:32px;background:var(--border);"></div>
-            <div style="flex:1;min-width:0;">
-              <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">설비명</div>
-              <div id="actEquipName" style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
-            </div>
-            <div style="width:1px;height:32px;background:var(--border);"></div>
-            <div>
-              <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">현재상태</div>
-              <div id="actEquipStatus" style="font-size:13px;font-weight:700;">—</div>
+            <div class="fg">
+              <label class="fl" for="actCause">원인 소분류 <span style="color:var(--red)">*</span></label>
+              <select class="fc" id="actCause" disabled>
+                <option value="">대분류를 먼저 선택하세요</option>
+              </select>
             </div>
           </div>
         </div>
 
-        <details class="act-eq" id="actEqDetails">
-          <summary>설비 사진 보기</summary>
-        <!-- 설비 사진: 눌렀을 때만 -->
-        <div id="actEquipPhotoWrap" style="display:none;margin-top:8px;border-radius:6px;overflow:hidden;border:1px solid var(--border);"></div>
-        </details>
+        <!-- 원인을 고른 뒤에 펼친다 -->
+        <div class="reveal" id="actRest" style="display:none">
+          <div class="card">
+            <div class="card-b" style="padding-top:14px">
+              <div class="fg">
+                <label class="fl" for="actDetail">조치 내용 <span style="color:var(--red)">*</span></label>
+                <textarea class="fc" id="actDetail" placeholder="수행한 조치 내용을 입력하세요"></textarea>
+              </div>
+              <div class="fg">
+                <label class="fl" for="actTech">조치자</label>
+                <input class="fc" id="actTech" placeholder="이름" />
+              </div>
+            </div>
+          </div>
 
-        <div class="fg">
-          <label class="fl">상태 <span style="color:var(--red)">*</span></label>
-          <div class="seg4" id="actStSeg"></div>
-          <select class="fc mir-src" id="actSt">
-            <option value="">변경 안함</option>
-            <option>접수</option>
-            <option>확인중</option>
-            <option>수리중</option>
-            <option>완료</option>
-          </select>
+        <div id="actDlyBox" style="background:#fff5f5;border-radius:6px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;">
+          <div class="fg" style="margin:0">
+            <label class="fl">지연 분류 <span style="color:var(--red);font-size:9px">지연시 필수</span></label>
+            <div class="chips" id="actDlyChips"></div>
+            <select class="fc mir-src" id="actDlyCat">
+              <option value="">해당없음</option>
+              <option>부품미입고</option>
+              <option>외주대기</option>
+              <option>자재부족</option>
+              <option>인력부족</option>
+              <option>타부서협조</option>
+              <option>우선순위조정</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="fg" id="dlyReasonWrap" style="display:none;margin:0">
+            <label class="fl">지연 사유 상세 <span style="color:var(--red)">*</span></label>
+            <input class="fc" id="actDlyReason" placeholder="구체적인 지연 사유를 입력하세요" />
+          </div>
         </div>
 
-        <div class="fg">
-          <label class="fl">원인 대분류 <span style="color:var(--red)">*</span></label>
-          <div class="tiles sm" id="actCgTiles"></div>
-          <select class="fc mir-src" id="actCauseGroup" onchange="onCauseGroupChange()">
-            <option value="">-- 선택 --</option>
-            <option>기계</option>
-            <option>전기</option>
-            <option>제어/센서</option>
-            <option>부품/자재</option>
-            <option>작업조건</option>
-            <option>작업자</option>
-            <option>외주/공급</option>
-            <option>예방보전</option>
-            <option>기타</option>
-          </select>
-        </div>
-
-        <div class="fg">
-          <label class="fl">원인 소분류 <span style="color:var(--red)">*</span></label>
-          <div class="chips" id="actCauseChips"></div>
-          <select class="fc mir-src" id="actCause">
-            <option value="">대분류 먼저 선택</option>
-          </select>
-        </div>
-
-        <div class="fg">
-          <label class="fl">조치 내용</label>
-          <textarea class="fc" id="actDetail" placeholder="수행한 조치 내용을 입력하세요"></textarea>
-        </div>
-
+          <details class="card adv" id="actMore" style="overflow:visible">
+            <summary>더 입력 · 부품, 사진, 다운타임</summary>
+            <div class="card-b">
         <div class="fg">
           <label class="fl">사용 부품 <span style="color:var(--text3);font-size:9px">선택</span></label>
           <!-- 연결된 부품 칩 (빠른 선택용) -->
@@ -605,34 +611,12 @@
         </div>
 
         <div class="fg">
-          <label class="fl">조치자</label>
-          <input class="fc" id="actTech" placeholder="이름" />
-        </div>
-
-        <div class="fg">
           <label class="fl">다운타임(분)</label>
           <input class="fc" id="actDt" type="number" placeholder="0" />
         </div>
 
-        <div id="actDlyBox" style="background:#fff5f5;border-radius:6px;padding:12px;margin-top:4px;display:flex;flex-direction:column;gap:10px;">
-          <div class="fg" style="margin:0">
-            <label class="fl">지연 분류 <span style="color:var(--red);font-size:9px">지연시 필수</span></label>
-            <div class="chips" id="actDlyChips"></div>
-            <select class="fc mir-src" id="actDlyCat">
-              <option value="">해당없음</option>
-              <option>부품미입고</option>
-              <option>외주대기</option>
-              <option>자재부족</option>
-              <option>인력부족</option>
-              <option>타부서협조</option>
-              <option>우선순위조정</option>
-              <option>기타</option>
-            </select>
-          </div>
-          <div class="fg" id="dlyReasonWrap" style="display:none;margin:0">
-            <label class="fl">지연 사유 상세 <span style="color:var(--red)">*</span></label>
-            <input class="fc" id="actDlyReason" placeholder="구체적인 지연 사유를 입력하세요" />
-          </div>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -733,6 +717,7 @@
     }
 
     function go(id, el) {
+      closeAct();
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("on"));
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("on"));
       document.getElementById("page-" + id).classList.add("on");
@@ -1315,9 +1300,10 @@
       const report = reports.find(r => r.report_id == rid);
       actReportDt = report?.report_dt || "";
       document.getElementById("actTitle").textContent = report ? `${reportCode(rid, report.report_dt)} · ${code}` : code;
-      document.getElementById("actSt").selectedIndex = 0;
+      document.getElementById("actSt").value = "완료";
       document.getElementById("actTech").value = localStorage.getItem("tpm_tech") || "";
       document.getElementById("actDt").value = Number(report?.downtime_min) > 0 ? report.downtime_min : "";
+      document.getElementById("actDt").dataset.auto = "";
       setActSaveBtn();
 
       const sum = document.getElementById("actSum");
@@ -1325,14 +1311,22 @@
         const who = report.reporter && report.reporter !== "undefined" ? ` · 신고 ${escHtml(report.reporter)}` : "";
         const mins = report.report_dt ? (Date.now() - parseDt(report.report_dt)) / 60000 : 0;
         sum.innerHTML = `<b>${escHtml(report.symptom || report.symptom_tag || "증상 정보 없음")}</b>` +
-          `<div class="m">${escHtml(report.report_type || "")}${who} · ${escHtml(String(report.report_dt || "").slice(0, 16))}${isOpenReportStatus(report.status) && mins ? ` · ${fmtMins(mins)} 경과` : ""}</div>`;
-        sum.style.display = "block";
+          `<div class="m">${escHtml([report.location, report.equip_name].filter(Boolean).join(" · "))}</div>` +
+          `<div class="m">${escHtml(report.report_type || "")}${who} · ${escHtml(String(report.report_dt || "").slice(0, 16))}${isOpenReportStatus(report.status) && mins ? ` · <b style="display:inline;font-size:inherit;color:var(--red)">${fmtMins(mins)} 경과</b>` : ""}</div>`;
       } else {
-        sum.style.display = "none";
+        sum.innerHTML = "";
       }
+      // 접수 사진, 없으면 설비 사진. 누르면 크게 본다
+      const photo = normalizeDriveUrl(report?.report_photo_url) ||
+        normalizeDriveUrl(report?.equip_photo_url || equips.find(e => e.equip_code === code)?.photo_url || "");
+      const photoLink = document.getElementById("actSumPhoto");
+      photoLink.style.display = photo ? "" : "none";
+      if (photo) photoLink.href = document.getElementById("actSumImg").src = photo;
+      document.getElementById("actMore").open = false;
+
       document.getElementById("actDetail").value = "";
       document.getElementById("actCauseGroup").selectedIndex = 0;
-      document.getElementById("actCause").innerHTML = `<option value="">대분류 먼저 선택</option>`;
+      onCauseGroupChange();
       document.getElementById("actDlyCat").selectedIndex = 0;
       document.getElementById("actDlyReason").value = "";
       document.getElementById("dlyReasonWrap").style.display = "none";
@@ -1342,55 +1336,16 @@
       document.getElementById("actPartAc").style.display = "none";
       actSelectedParts = [];
 
-      // 설비 사진 (라인명/설비명 위)
-      const _equipData = equips.find(e => e.equip_code === code);
-      const equipPhotoUrl = normalizeDriveUrl(report?.equip_photo_url || _equipData?.photo_url || '');
-      const equipPhotoWrap = document.getElementById('actEquipPhotoWrap');
-      if (equipPhotoUrl) {
-        equipPhotoWrap.innerHTML = `<img src="${equipPhotoUrl}" style="width:100%;max-height:180px;object-fit:cover;display:block;">`;
-        equipPhotoWrap.style.display = 'block';
-      } else {
-        equipPhotoWrap.innerHTML = '';
-        equipPhotoWrap.style.display = 'none';
-      }
-      const eqDetails = document.getElementById('actEqDetails');
-      eqDetails.open = false;
-      eqDetails.style.display = equipPhotoUrl ? '' : 'none';
-
       // 지연 분류는 접수 후 24시간이 지난 미완료 건에만
       const lateMins = report?.report_dt ? (Date.now() - parseDt(report.report_dt)) / 60000 : 0;
       document.getElementById('actDlyBox').style.display = isOpenReportStatus(report?.status) && lateMins >= 1440 ? 'flex' : 'none';
 
-      // 고장접수 사진 (다운타임 아래)
-      const reportPhotoUrl = normalizeDriveUrl(report?.report_photo_url);
-      const reportPhotoWrap = document.getElementById('actReportPhotoWrap');
-      const reportPhotoImg = document.getElementById('actReportPhotoImg');
-      if (reportPhotoUrl) {
-        reportPhotoImg.src = reportPhotoUrl;
-        reportPhotoWrap.style.display = 'block';
-      } else {
-        reportPhotoImg.src = '';
-        reportPhotoWrap.style.display = 'none';
-      }
-
-      // 라인명 + 설비명 + 현재상태 표시
-      const infoWrap = document.getElementById('actEquipInfo');
-      if (report) {
-        document.getElementById('actEquipLocation').textContent = report.location || '—';
-        document.getElementById('actEquipName').textContent = report.equip_name || '—';
-        const stEl = document.getElementById('actEquipStatus');
-        stEl.textContent = report.status || '—';
-        const stColors = { '접수':'var(--primary)', '확인중':'var(--orange)', '수리중':'var(--red)', '완료':'var(--green)' };
-        stEl.style.color = stColors[report.status] || 'var(--text)';
-        infoWrap.style.display = 'block';
-      } else {
-        infoWrap.style.display = 'none';
-      }
-
       document.getElementById('actLinkedPartsList').innerHTML = '<span style="font-size:11px;color:var(--text3);">불러오는 중...</span>';
       await Promise.all([loadParts(code), loadAllParts()]);
       renderLinkedPartsList();
+      syncUI();
       document.getElementById("actOv").classList.add("on");
+      document.querySelector("#actOv .sh-body").scrollTop = 0;
     }
 
     let actReportDt = "";
@@ -1403,8 +1358,14 @@
       btn.classList.toggle("btn-g", done);
       btn.classList.toggle("btn-p", !done);
       const dt = document.getElementById("actDt");
-      if (done && !dt.value && actReportDt) dt.value = Math.max(0, Math.round((Date.now() - parseDt(actReportDt)) / 60000));
+      if (done && !dt.value && actReportDt) {
+        dt.value = Math.max(0, Math.round((Date.now() - parseDt(actReportDt)) / 60000));
+        dt.dataset.auto = "1";
+      } else if (!done && dt.dataset.auto) {
+        dt.value = dt.dataset.auto = "";
+      }
     }
+    document.getElementById("actDt").addEventListener("input", (e) => { e.target.dataset.auto = ""; });
     document.getElementById("actSt").addEventListener("change", setActSaveBtn);
 
     let partsData = [];
@@ -1656,13 +1617,6 @@
       if (st) { st.textContent = ""; st.style.display = "none"; }
       const inp = document.getElementById("actPhotoInput");
       if (inp) inp.value = "";
-      // 설비/고장접수 사진 초기화
-      const epw = document.getElementById("actEquipPhotoWrap");
-      if (epw) { epw.innerHTML = ""; epw.style.display = "none"; }
-      const rpw = document.getElementById("actReportPhotoWrap");
-      if (rpw) rpw.style.display = "none";
-      const rpi = document.getElementById("actReportPhotoImg");
-      if (rpi) rpi.src = "";
     }
 
     document.addEventListener("change", (e) => {
@@ -1676,12 +1630,9 @@
       const sel = document.getElementById("actCause");
       const arr = causeMap[group] || [];
 
-      if (!group) {
-        sel.innerHTML = `<option value="">대분류 먼저 선택</option>`;
-        return;
-      }
-
-      sel.innerHTML = `<option value="">-- 선택 --</option>` + arr.map(v => `<option value="${v}">${v}</option>`).join("");
+      sel.disabled = !group;
+      sel.innerHTML = `<option value="">${group ? "선택하세요" : "대분류를 먼저 선택하세요"}</option>` +
+        arr.map((v, i) => `<option value="${v}">${i + 1}. ${v}</option>`).join("");
     }
 
     async function submitAct() {
@@ -1701,13 +1652,13 @@
         return;
       }
 
-      if (!tech && !detail) {
-        alert("조치자 또는 조치내용 입력 필요");
+      if (!causeGroup || !cause) {
+        alert("원인 대분류와 소분류를 선택해주세요");
         return;
       }
 
-      if (!causeGroup || !cause) {
-        alert("원인 대분류와 소분류를 선택해주세요");
+      if (!detail) {
+        alert("조치 내용을 입력해주세요");
         return;
       }
 
@@ -1733,7 +1684,7 @@
             cause_group: causeGroup,
             cause,
             action_detail: detail,
-            action_photo_url: actPhotoUrl || null,
+            photo_url: actPhotoUrl || null,
             downtime_min: parseInt(dt, 10) || 0,
             delay_reason: dlyRsn,
             delay_type: dlyCat,
@@ -2136,13 +2087,13 @@
       $id("regBody").style.display = hasEq ? "block" : "none";
       $id("regProg").style.width = `${([locked || !!line.value, hasEq, hasSym].filter(Boolean).length / 3) * 100}%`;
 
-      // 조치 시트: 상태 4단계, 원인 대분류 버튼, 소분류·지연 분류 칩
-      const st = $id("actSt"), order = ["접수", "확인중", "수리중", "완료"];
-      $id("actStSeg").innerHTML = order.map((v, i) =>
-        `<button type="button" class="${order.indexOf(st.value) > i ? "past" : ""}" aria-pressed="${st.value === v}" onclick="pickSelect('actSt', '${v}')">${v}</button>`).join("");
-      $id("actCgTiles").innerHTML = optionButtons("actCauseGroup", "tile", false);
-      $id("actCauseChips").innerHTML = $id("actCauseGroup").value ? optionButtons("actCause", "mchip", false) : '<span class="helper" style="margin:0">대분류를 먼저 고르세요.</span>';
+      // 조치 입력: 상태 버튼, 지연 분류 칩, 원인을 고르면 나머지 펼치기 + 진행 줄
+      const st = $id("actSt"), hasCause = !!$id("actCause").value;
+      $id("actStSeg").innerHTML = [...st.options].map((o) =>
+        `<button type="button" aria-pressed="${st.value === o.value}" onclick="pickSelect('actSt', '${o.value}')">${o.value}</button>`).join("");
       $id("actDlyChips").innerHTML = optionButtons("actDlyCat", "mchip", true);
+      $id("actRest").style.display = hasCause ? "block" : "none";
+      $id("actProg").style.width = `${([!!$id("actCauseGroup").value, hasCause, !!$id("actDetail").value.trim()].filter(Boolean).length / 3) * 100}%`;
 
       // 이력 조회 라인 칩, 조치 입력 요약
       $id("lLineChips").innerHTML = optionButtons("lLine", "fchip", true);
